@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark mode defaults */
+:root {
+	--app-bg: #f9fafb;
+	--app-fg: #111827;
+	--bgOpacity: 0.28;
+	--bgSize: 70vmin;
+	--bgVeil: rgba(255, 246, 246, 0.16);
+}
+.dark :root, .dark {
+	--app-bg: #0b1220;
+	--app-fg: #e5e7eb;
+    --bgVeil: rgba(0,0,0,0.24);
+}
+
+body {
+	background-color: var(--app-bg);
+	background-image: radial-gradient(120% 120% at 50% 10%, #ffffff 0%, #f5d5b7 45%, #2c8ea7 100%);
+	color: var(--app-fg);
+}
+
+/* Subtle background image overlay class */
+.bg-soft-image {
+	background-size: var(--bgSize, 70vmin);
+	background-position: center;
+	background-repeat: no-repeat;
+	position: relative;
+	isolation: isolate;
+}
+.bg-soft-image::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	opacity: var(--bgOpacity, 0.28);
+	background: var(--bgVeil);
+	pointer-events: none;
+	z-index: -1;
+}
+/* gradient veil for better text contrast */
+.bg-soft-image::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(60% 60% at 50% 20%, transparent 0%, rgba(0,0,0,0.25) 100%);
+	mix-blend-mode: multiply;
+	pointer-events: none;
+	z-index: -1;
+}
+/* Dark mode background to match design */
+.dark body {
+	background-image: radial-gradient(120% 120% at 50% 10%, #0f172a 0%, #101826 45%, #0b1220 100%);
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=Chatbot FastAPI (Uvicorn, venv olmadan)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/chatbot/backend
+# venv yox: asılılıqlar "pip install --target /opt/chatbot/site-packages ..." ilə quraşdırılıbsa PYTHONPATH lazımdır.
+# Əgər "pip install --break-system-packages" ilə qlobal quraşdırmısınızsa, növbəti sətiri şərhə alın.
+Environment=PYTHONPATH=/opt/chatbot/site-packages
+ExecStart=/usr/bin/python3 -m uvicorn app.main:app --host 127.0.0.1 --port 7001 --workers 1
+Restart=always
+RestartSec=5
+
+# SQLite üçün bir proses (çox worker kilidləmə yarada bilər)
+# app.db: /opt/chatbot/app.db (backend-dən bir səviyyə yuxarı)
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+
